@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>처음 쓰는 컴공 노트</title>
+  <style>
+    :root {color-scheme:light;--paper:#f6f3ea;--ink:#213c33;--dim:#52665c;--line:#b7c1ae;--brick:#95472f}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+    a{color:inherit;text-underline-offset:.25em} button,a{touch-action:manipulation}
+    :focus-visible{outline:3px solid #ac4b28;outline-offset:4px}
+    .wrap{width:min(1056px,89%);margin:auto}
+    header,nav,footer,.actions{display:flex;gap:1.2rem;align-items:center}
+    header,footer{justify-content:space-between;border-bottom:1px solid var(--line);padding:1.1rem 0}
+    header strong{font-family:Georgia,serif;font-size:1.4rem;letter-spacing:-.06em}
+    nav a{font-size:.9rem;text-decoration:none} nav a:hover{text-decoration:underline}
+    main{padding:clamp(2.8rem,6vw,6rem) 0 3rem}
+    .spread{display:grid;grid-template-columns:1fr .95fr;gap:7%;align-items:center}
+    .kicker,.callno{font:600 .77rem/1.5 "Courier New",monospace;letter-spacing:.13em;color:var(--brick)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(2.8rem,5.5vw,4.9rem);letter-spacing:-.085em;line-height:1.14;margin:.8rem 0 1.3rem}
+    .intro{color:var(--dim);max-width:30em}
+    .slip{background-color:#e8eede;border:1px solid #aebba3;border-top:7px solid var(--ink);padding:clamp(1.25rem,3.5vw,2.65rem);box-shadow:5px 6px 0 #d9decf}
+    .slip h2{font:700 2rem/1.35 Georgia,"Batang",serif;letter-spacing:-.05em;margin:.4rem 0}
+    .slip p{font-size:.95rem}
+    .ledger{display:grid;grid-template-columns:auto 1fr;margin:1.2rem 0 .9rem;border-top:1px solid #89987e}
+    dt,dd{margin:0;border-bottom:1px solid #abb89f;padding:.45rem 0}
+    dt{font-size:.86rem;color:var(--dim)}dd{text-align:right;font-weight:650}
+    .actions{gap:.6rem}
+    button{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:3px;padding:.6rem 1.05rem;font:inherit;font-weight:650;cursor:pointer}
+    button:hover{background:#375347}button:active{transform:translateY(1px)}
+    .result{min-height:3.4em;margin-top:.8rem;color:#4d5c4e}
+    .notes{margin-top:clamp(3.5rem,8vw,7rem)}
+    .notes h2{font-size:1.9rem;letter-spacing:-.06em;margin-bottom:1rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    article{border-top:2px solid var(--ink);padding-top:.9rem}article h3{font-size:1.35rem;margin:.25rem 0;letter-spacing:-.045em}article p,footer{color:var(--dim)}
+    footer{border-top:1px solid var(--line);border-bottom:0;font-size:.85rem}
+    @media(max-width:740px){.spread,.grid{grid-template-columns:1fr;gap:1.7rem}.wrap{width:89%}nav{gap:.8rem}.slip{margin-top:.5rem}.grid{gap:1.2rem}}
+  </style>
+</head>
+<body>
+  <header class="wrap"><strong>Study Notes</strong><nav aria-label="주 메뉴"><a href="#desk">대출 실험</a><a href="#notes">공부 노트</a></nav></header>
+  <main class="wrap">
+    <div class="spread">
+      <section aria-labelledby="intro-title">
+        <div class="kicker">COMPUTER SCIENCE</div>
+        <h1 id="intro-title">처음 쓰는<br>컴공 노트</h1>
+        <p class="intro">안녕하세요. 컴퓨터공학을 공부하고 있고, 프로그래밍은 아직 초보입니다. 이 노트의 첫 질문은 ‘책 한 권이 이미 대출 중이라면, 누가 다음 대출을 막아야 할까?’입니다.</p>
+      </section>
+      <section class="slip" id="desk" aria-labelledby="card-title">
+        <div class="callno">LIBRARY / OOP</div>
+        <h2 id="card-title">도서 대출 카드</h2>
+        <p>같은 책을 두 번 연속 빌려 보세요.</p>
+        <dl class="ledger"><dt>도서명</dt><dd>객체지향 공부 노트</dd><dt>현재 상태</dt><dd id="status">대출 가능</dd></dl>
+        <div class="actions"><button id="borrow" type="button">빌리기</button><button id="give-back" type="button">반납하기</button></div>
+        <p class="result" role="status" id="result">이 책은 서가에 있습니다.</p>
+        <noscript>대출 실험을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+      </section>
+    </div>
+    <section id="notes" class="notes" aria-labelledby="note-title">
+      <h2 id="note-title">예제로 풀어 본 객체지향</h2>
+      <div class="grid">
+        <article><span class="callno" lang="en">STATE</span><h3>객체가 기억하는 것</h3><p>빌리기 전과 후에도 같은 책입니다. 바뀌는 것은 ‘지금 대출 중인가?’라는 질문의 답입니다.</p></article>
+        <article><span class="callno" lang="en">ENCAPSULATION</span><h3>규칙을 지키는 곳</h3><p>한 권을 동시에 두 번 빌릴 수는 없습니다. 책 객체가 대출 요청을 받을 때 자신의 상태를 확인하면 이 규칙을 한곳에서 지킬 수 있습니다.</p></article>
+        <article><span class="callno" lang="en">COLLABORATION</span><h3>버튼과 책의 역할</h3><p>버튼은 책에 대출을 요청합니다. 책이 결과를 돌려주면 화면은 그 결과를 독자에게 보여 줍니다.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>컴퓨터공학 공부 노트</span><a href="#intro-title">처음으로 ↑</a></footer>
+  <script>
+    class Book {
+      #onLoan = false;
+      get status() { return this.#onLoan ? "대출 중" : "대출 가능"; }
+      borrow() {
+        if (this.#onLoan) return "이미 대출 중입니다. 먼저 반납해야 다시 빌릴 수 있어요.";
+        this.#onLoan = true;
+        return "책을 빌렸습니다. 빌리기를 한 번 더 누르면 어떻게 될까요?";
+      }
+      returnBook() {
+        if (!this.#onLoan) return "이미 서가에 있는 책입니다. 반납할 대출 기록이 없어요.";
+        this.#onLoan = false;
+        return "반납했습니다. 이제 다음 독자가 빌릴 수 있어요.";
+      }
+    }
+    const book = new Book();
+    function showResult(message) {
+      document.getElementById("status").textContent = book.status;
+      document.getElementById("result").textContent = message;
+    }
+    document.getElementById("borrow").addEventListener("click", () => showResult(book.borrow()));
+    document.getElementById("give-back").addEventListener("click", () => showResult(book.returnBook()));
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <title>처음 쓰는 컴공 노트 · 대출 실험실</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#desk">대출 카드로 건너뛰기</a>
+  <header class="frame top">
+    <a class="brand" href="#home"><i class="book-icon" aria-hidden="true"></i> Study Notes</a>
+    <nav aria-label="주 메뉴"><a href="#desk">대출 실험</a><a href="#notes">공부 노트</a></nav>
+  </header>
+  <main class="frame" id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="rule"></span> COMPUTER SCIENCE NOTEBOOK</p>
+        <h1 id="hero-title">처음 쓰는<br><em>컴공 노트</em><span class="dot">.</span></h1>
+        <p>이미 빌린 책을 다시 빌리면 어떻게 될까?<br>컴퓨터공학을 공부하며 만난 객체지향의 첫 질문을<br class="wide"> 작은 서가에서 실험해 봅니다.</p>
+      </div>
+      <div class="shelf-panel">
+        <div class="shelf-head"><h2>실험 서가</h2><span id="stock"></span></div>
+        <p class="shelf-guide">책등을 눌러 대출할 책을 선택하세요.</p>
+        <div id="shelf" aria-label="실험할 책 선택" role="group"></div>
+      </div>
+    </section>
+    <noscript>대출 실험을 실행하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+    <section id="desk" aria-labelledby="desk-title">
+      <div class="section-head"><h2 id="desk-title">도서 대출 카드</h2><span lang="en">CIRCULATION DESK</span></div>
+      <div class="desk-grid">
+        <div class="card">
+          <div class="card-meta"><span id="book-id"></span><strong id="status"></strong></div>
+          <h3 id="book-title"></h3><p id="topic"></p>
+          <div class="actions"><button id="borrow" type="button">빌리기 <span aria-hidden="true">↗</span></button><button id="give-back" type="button">반납하기 <span aria-hidden="true">↩</span></button></div>
+          <p id="result" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <section class="record" aria-labelledby="record-title">
+          <div class="record-head"><h3 id="record-title">이 책의 대출 기록</h3><span id="count"></span></div>
+          <p class="hint">성공한 요청을 최신순으로 표시합니다.</p>
+          <p id="empty">아직 기록이 없습니다. 책을 한 번 빌려 보세요.</p>
+          <ol id="history" aria-label="이 책의 처리 기록"></ol>
+        </section>
+      </div>
+      <p class="session">실험 기록은 현재 페이지에서만 유지됩니다. 새로고침하면 처음부터 실험할 수 있습니다.</p>
+    </section>
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="section-head"><h2 id="notes-title">예제로 풀어 본 객체지향</h2><span lang="en">FIELD NOTES</span></div>
+      <div class="notes-grid">
+        <article><span lang="en">STATE</span><h3>객체가 기억하는 것</h3><p>첫 번째 책을 빌리고 두 번째 책을 펼쳐 보세요. 같은 설계로 만든 두 책이 각자의 대출 상태를 기억합니다.</p></article>
+        <article><span lang="en">ENCAPSULATION</span><h3>규칙을 지키는 곳</h3><p>한 책에서 빌리기를 두 번 누르면 기록은 한 줄만 남습니다. 요청을 받은 책이 자신의 기록을 보고 두 번째 대출을 거절합니다.</p></article>
+        <article><span lang="en">COLLABORATION</span><h3>버튼과 책의 역할</h3><p>서가는 선택한 책을 찾아 주고, 그 책은 반납 가능 여부를 판단합니다. 대출 카드는 책이 돌려준 결과를 글로 보여 줍니다.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="frame"><span>hviisxn · 컴퓨터공학 공부 노트</span><a href="#home">처음으로 ↑</a></footer>
+</body>
+</html>
